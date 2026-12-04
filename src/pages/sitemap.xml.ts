@@ -3,6 +3,7 @@ import { cities, converterPairs } from '../lib/cities';
 import { timeGuides } from '../lib/guides';
 import { celestialEvents } from '../lib/celestial-events';
 import { countryTimeGuides } from '../lib/country-times';
+import { historyChapters } from '../lib/time-history';
 
 export const prerender = true;
 
@@ -17,6 +18,8 @@ export const GET: APIRoute = ({ site, url }) => {
 		{ path: '/time-zones', priority: '0.8', frequency: 'daily' },
 		{ path: '/astronomy', priority: '0.8', frequency: 'daily' },
 		{ path: '/guides', priority: '0.8', frequency: 'weekly' },
+		{ path: '/history-of-time', priority: '0.8', frequency: 'monthly' },
+		...historyChapters.map((chapter) => ({ path: `/history-of-time/${chapter.slug}`, priority: '0.7', frequency: 'monthly' })),
 		{ path: '/changelog', priority: '0.4', frequency: 'monthly' },
 		{ path: '/privacy', priority: '0.3', frequency: 'yearly' },
 		...celestialEvents.map((event) => ({ path: `/astronomy/${event.slug}`, priority: '0.7', frequency: 'monthly' })),

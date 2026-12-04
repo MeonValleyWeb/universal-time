@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { historyChapters, historyEdition, historyReadingMinutes, historyTimeline } from '../../lib/time-history';
+
+const schema = {
+	'@context': 'https://schema.org',
+	'@type': 'CollectionPage',
+	name: 'A history of time: from the sky to the atomic second',
+	description: 'A sourced history of calendars, clocks, standard time, relativity and the atomic second.',
+	mainEntity: {
+		'@type': 'ItemList',
+		itemListElement: historyChapters.map((chapter, index) => ({ '@type': 'ListItem', position: index + 1, name: chapter.shortTitle, url: new URL(`/history-of-time/${chapter.slug}`, Astro.site).toString() })),
+	},
+};
+---
+
+<BaseLayout
+	title="A history of time: calendars, clocks and the atomic second · WorldTime"
+	description="Explore the history of timekeeping through nine sourced chapters: ancient calendars, water clocks, pendulums, railway time, relativity, atoms and UTC."
+	canonical="/history-of-time"
+	socialImage="/og/history.png"
+	schema={schema}
+>
+	<main>
+		<section class="border-b border-[var(--color-line)] px-5 pb-14 pt-12 sm:px-8 sm:pb-20 sm:pt-20">
+			<div class="mx-auto max-w-[1180px]">
+				<p class="text-xs font-medium tracking-[0.14em] text-[var(--color-accent)]">THE HUMAN MEASURE · VOLUME ONE</p>
+				<div class="mt-8 grid items-end gap-10 lg:grid-cols-[1.25fr_.75fr] lg:gap-20">
+					<div>
+						<h1 class="max-w-3xl font-serif text-[clamp(3.8rem,8.5vw,7.8rem)] font-medium leading-[0.91] tracking-[-0.06em]">A history<br />of <em class="font-normal text-[var(--color-accent)]">keeping time.</em></h1>
+						<p class="mt-7 max-w-2xl text-lg leading-8 text-[var(--color-muted)]">We watched the sky. We counted the days. We built clocks—and then had to agree on what they meant.</p>
+						<div class="mt-8 flex flex-wrap items-center gap-5">
+							<a href={`/history-of-time/${historyChapters[0].slug}`} class="inline-flex min-h-12 items-center gap-4 rounded-[var(--radius-button)] bg-[var(--color-accent)] px-5 text-sm font-medium text-[var(--color-signal-ink)] hover:brightness-110">Begin the story <span aria-hidden="true">→</span></a>
+							<a href="#timeline" class="min-h-11 content-center text-sm underline underline-offset-4 hover:text-[var(--color-accent)]">Explore the timeline</a>
+						</div>
+					</div>
+					<aside class="border-l border-[var(--color-accent)] pl-6 lg:mb-1">
+						<p class="text-xs tracking-[0.12em] text-[var(--color-muted)]">THREE QUESTIONS RUN THROUGH THE STORY</p>
+						<ol class="mt-6 space-y-5">
+							{[['01', 'What repeats?', 'The sky, a pendulum, a crystal, an atom.'], ['02', 'Who agrees?', 'A community, an observatory, a railway, a country.'], ['03', 'How precise?', 'Accurate enough for a season, a voyage, a satellite.']].map(([number, title, copy]) => (
+								<li class="grid grid-cols-[1.5rem_1fr] gap-3"><span class="pt-1 text-xs tabular-nums text-[var(--color-accent)]">{number}</span><div><p class="font-serif text-2xl">{title}</p><p class="mt-1 text-sm leading-6 text-[var(--color-muted)]">{copy}</p></div></li>
+							))}
+						</ol>
+					</aside>
+				</div>
+				<div class="mt-12 flex flex-wrap gap-x-7 gap-y-3 border-t border-[var(--color-line)] pt-5 text-xs text-[var(--color-muted)]">
+					<span>{historyChapters.length} connected chapters</span><span>Read in order or follow a question</span><span>Sources checked <time datetime={historyEdition.reviewed}>{historyEdition.label}</time></span>
+				</div>
+			</div>
+		</section>
+
+		<section id="chapters" class="scroll-mt-28 px-5 py-14 sm:px-8 sm:py-20">
+			<div class="mx-auto max-w-[1180px]">
+				<div class="grid gap-5 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
+					<h2 class="font-serif text-4xl tracking-[-0.04em] sm:text-5xl">The story,<br />chapter by chapter.</h2>
+					<p class="max-w-2xl text-base leading-7 text-[var(--color-muted)]">This first volume follows the development of human timekeeping. Calendars, technologies and scientific ideas overlap: one method rarely vanishes the moment another appears.</p>
+				</div>
+				<ol class="mt-10 border-t border-[var(--color-line)]">
+					{historyChapters.map((chapter, index) => (
+						<li class="border-b border-[var(--color-line)]">
+							<a href={`/history-of-time/${chapter.slug}`} class="group grid gap-4 py-6 hover:text-[var(--color-accent)] sm:grid-cols-[3rem_1fr_auto] sm:gap-6 sm:py-8 lg:grid-cols-[3rem_.75fr_1fr_auto]">
+								<span class="font-serif text-3xl tabular-nums text-[var(--color-accent)]">{String(index + 1).padStart(2, '0')}</span>
+								<div><p class="text-xs leading-5 text-[var(--color-muted)]">{chapter.period}</p><h3 class="mt-2 font-serif text-3xl tracking-[-0.035em]">{chapter.shortTitle}</h3></div>
+								<p class="max-w-xl text-sm leading-6 text-[var(--color-muted)] sm:col-start-2 lg:col-auto">{chapter.dek}</p>
+								<span class="flex items-center gap-3 self-end text-xs text-[var(--color-accent)] sm:col-start-3 sm:row-start-1 sm:self-center lg:col-start-4">{historyReadingMinutes(chapter)} min <span aria-hidden="true" class="text-xl">↗</span></span>
+							</a>
+						</li>
+					))}
+				</ol>
+			</div>
+		</section>
+
+		<section id="timeline" class="scroll-mt-28 border-y border-[var(--color-line)] bg-[var(--color-surface)] px-5 py-14 sm:px-8 sm:py-20">
+			<div class="mx-auto grid max-w-[1180px] gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
+				<div><p class="text-xs tracking-[0.12em] text-[var(--color-accent)]">SELECTED TURNING POINTS</p><h2 class="mt-4 font-serif text-4xl tracking-[-0.04em] sm:text-5xl">Not one invention.<br />Many agreements.</h2><p class="mt-5 max-w-sm text-sm leading-7 text-[var(--color-muted)]">A route through the first volume, rather than a complete list of every invention. Approximate periods stay approximate. Scheduled changes are labelled as future events.</p></div>
+				<ol class="border-l border-[var(--color-line)] pl-5 sm:pl-8">
+					{historyTimeline.map((entry) => (
+						<li class="relative pb-8 last:pb-0 before:absolute before:-left-[25px] before:top-1 before:size-2 before:rounded-full before:bg-[var(--color-accent)] sm:before:-left-[37px]">
+							<p class="text-xs font-medium text-[var(--color-accent)]">{entry.date}</p><a href={`/history-of-time/${entry.chapter}`} class="mt-2 inline-block font-serif text-2xl underline decoration-[var(--color-line)] underline-offset-4 hover:text-[var(--color-accent)]">{entry.title}</a><p class="mt-2 max-w-xl text-sm leading-6 text-[var(--color-muted)]">{entry.detail}</p>
+						</li>
+					))}
+				</ol>
+			</div>
+		</section>
+
+		<section class="px-5 py-14 sm:px-8 sm:py-20">
+			<div class="mx-auto grid max-w-[1180px] gap-10 lg:grid-cols-2 lg:gap-20">
+				<div><p class="text-xs tracking-[0.12em] text-[var(--color-accent)]">HOW THIS HISTORY IS WRITTEN</p><h2 class="mt-4 font-serif text-3xl tracking-[-0.035em]">Dates are evidence.<br />“First” is a claim.</h2><p class="mt-5 text-base leading-7 text-[var(--color-muted)]">The chapters draw on museums, observatories, scientific institutions, historical records and adopted standards. Sources sit beside the relevant sections, with notes where the evidence needs care. This is an editorial synthesis, not a claim to new historical research.</p><p class="mt-4 text-base leading-7 text-[var(--color-muted)]">Volume one establishes the main thread. Deeper histories of regional calendars, labour, colonial time, watchmaking, philosophy and biological rhythms are the next areas to develop.</p></div>
+				<div class="border-t border-[var(--color-line)] pt-5"><p class="text-xs tracking-[0.12em] text-[var(--color-accent)]">TAKE A DIFFERENT ROUTE</p><div class="mt-5 divide-y divide-[var(--color-line)]">
+					{[['calendars-cultures-and-reform', 'Why are our dates like this?', 'Calendars, culture and reform'], ['railways-telegraphs-and-standard-time', 'Who chose the world’s clocks?', 'Railways, meridians and public authority'], ['quartz-atoms-and-network-time', 'How does time reach my phone?', 'Quartz, atoms and network synchronisation']].map(([slug, question, caption]) => <a href={`/history-of-time/${slug}`} class="block py-5 hover:text-[var(--color-accent)]"><p class="font-serif text-2xl">{question} <span aria-hidden="true">→</span></p><p class="mt-2 text-sm text-[var(--color-muted)]">{caption}</p></a>)}
+				</div></div>
+			</div>
+		</section>
+	</main>
+</BaseLayout>

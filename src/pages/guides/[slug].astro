@@ -32,6 +32,7 @@ const schema = {
 			<p class="font-sans text-[10px] normal-case tracking-[0.22em] text-[var(--color-signal)]">{guide.category}</p>
 			<h1 class="mt-5 max-w-5xl font-serif text-[clamp(3.5rem,8vw,7.5rem)] leading-[0.88] tracking-[-0.06em]">{guide.title}</h1>
 			<p class="mt-8 max-w-3xl border-l border-[var(--color-signal)] pl-5 text-xl leading-8 text-[var(--color-muted)]">{guide.summary}</p>
+			{guide.category === 'History' && <p class="mt-6 max-w-3xl text-sm leading-6 text-[var(--color-muted)]">For the wider story, explore <a href="/history-of-time" class="text-[var(--color-accent)] underline underline-offset-4">the history of time</a>: nine connected chapters with a timeline and section-level sources.</p>}
 
 			<div class="mt-16 grid gap-12 lg:grid-cols-[1fr_18rem] lg:gap-20">
 				<div class="space-y-12">

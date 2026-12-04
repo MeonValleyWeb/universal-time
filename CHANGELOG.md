@@ -2,6 +2,20 @@
 
 All notable public changes to WorldTime are recorded here.
 
+## [0.3.0] - 2026-12-04
+
+### Added
+
+- A history of time: nine connected chapters from early calendars and astronomical instruments to standard time, relativity, atomic clocks and UTC.
+- A chronological timeline with 22 selected turning points and 24 institutional references, with citations beside the relevant sections.
+- Chapter contents, previous/next navigation, links to practical time guides and notes on uncertain historical claims.
+- History links on the homepage, in the main navigation and footer, plus search metadata, sitemap entries and chapter-specific social images.
+
+### Improved
+
+- The short leap-second guide reflects the adopted 2026 UTC resolution and distinguishes its scheduled implementation from changes already in effect.
+- The navigation menu remains available at tablet widths.
+
 ## [0.2.1] - 2026-11-05
 
 ### Fixed

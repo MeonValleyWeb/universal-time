@@ -62,3 +62,10 @@ export const homepageSocialCard = () => renderCard({
 	subtitle: 'Convert time, compare cities and plan better meetings across time zones.',
 	label: 'Open WorldTime',
 });
+
+export const historySocialCard = (title = 'A history of time.', period = 'Calendars, clocks and the agreements that shaped the world.') => renderCard({
+	eyebrow: 'The human measure · History of time',
+	title,
+	subtitle: period,
+	label: 'Read the story',
+});

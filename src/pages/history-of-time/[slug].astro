@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { chapterSources, historyChapters, historyEdition, historyReadingMinutes, type HistoryChapter } from '../../lib/time-history';
+
+export function getStaticPaths() {
+	return historyChapters.map((chapter, index) => ({ params: { slug: chapter.slug }, props: { chapter, index } }));
+}
+interface Props { chapter: HistoryChapter; index: number }
+const { chapter, index } = Astro.props;
+const sources = chapterSources(chapter);
+const previous = historyChapters[index - 1];
+const next = historyChapters[index + 1];
+const path = `/history-of-time/${chapter.slug}`;
+const schema = [
+	{
+		'@context': 'https://schema.org', '@type': 'Article',
+		headline: chapter.title, description: chapter.dek,
+		author: { '@type': 'Organization', name: 'WorldTime' },
+		mainEntityOfPage: new URL(path, Astro.site).toString(),
+		isPartOf: { '@type': 'CollectionPage', name: 'A history of time', url: new URL('/history-of-time', Astro.site).toString() },
+		citation: sources.map((source) => source.url),
+	},
+	{
+		'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'WorldTime', item: new URL('/', Astro.site).toString() },
+			{ '@type': 'ListItem', position: 2, name: 'History of time', item: new URL('/history-of-time', Astro.site).toString() },
+			{ '@type': 'ListItem', position: 3, name: chapter.shortTitle, item: new URL(path, Astro.site).toString() },
+		],
+	},
+];
+---
+
+<BaseLayout title={`${chapter.shortTitle}: a history of time · WorldTime`} description={chapter.dek} canonical={path} socialImage={`/og/history/${chapter.slug}.png`} schema={schema}>
+	<main class="px-5 pb-20 sm:px-8">
+		<article class="mx-auto max-w-[1180px]">
+			<header class="border-b border-[var(--color-line)] pb-10 pt-10 sm:pb-14 sm:pt-16">
+				<nav class="flex flex-wrap gap-x-2 gap-y-1 text-xs text-[var(--color-muted)]" aria-label="Breadcrumb"><a href="/" class="underline underline-offset-4 hover:text-[var(--color-accent)]">WorldTime</a><span aria-hidden="true">/</span><a href="/history-of-time" class="underline underline-offset-4 hover:text-[var(--color-accent)]">History of time</a><span aria-hidden="true">/</span><span aria-current="page">{chapter.shortTitle}</span></nav>
+				<div class="mt-9 grid gap-7 lg:grid-cols-[3rem_1fr] lg:gap-8">
+					<span class="font-serif text-4xl text-[var(--color-accent)]" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+					<div><p class="text-xs leading-6 tracking-wide text-[var(--color-accent)]">{chapter.period}</p><h1 class="mt-4 max-w-4xl font-serif text-[clamp(2.9rem,6vw,5.8rem)] font-medium leading-[0.98] tracking-[-0.05em]">{chapter.title}</h1><p class="mt-7 max-w-3xl text-xl leading-8 text-[var(--color-muted)]">{chapter.dek}</p><p class="mt-6 text-xs leading-6 text-[var(--color-muted)]">Chapter {index + 1} of {historyChapters.length} · {historyReadingMinutes(chapter)} min read · Sources checked <time datetime={historyEdition.reviewed}>{historyEdition.label}</time></p></div>
+				</div>
+			</header>
+
+			<div class="mt-10 grid items-start gap-10 lg:mt-14 lg:grid-cols-[15rem_1fr] lg:gap-16">
+				<aside class="lg:sticky lg:top-28">
+					<details open class="border-y border-[var(--color-line)] py-4">
+						<summary class="cursor-pointer text-xs font-medium tracking-[0.12em] text-[var(--color-accent)]">IN THIS CHAPTER</summary>
+						<nav aria-label="On this page" class="mt-4"><ol class="space-y-3 text-sm leading-6 text-[var(--color-muted)]">{chapter.sections.map((section) => <li><a href={`#${section.id}`} class="underline decoration-[var(--color-line)] underline-offset-4 hover:text-[var(--color-accent)]">{section.heading}</a></li>)}<li><a href="#sources" class="underline decoration-[var(--color-line)] underline-offset-4 hover:text-[var(--color-accent)]">Sources and further reading</a></li></ol></nav>
+					</details>
+					<p class="mt-6 text-xs tracking-[0.12em] text-[var(--color-accent)]">THE QUESTION</p><p class="mt-3 font-serif text-2xl leading-snug">{chapter.question}</p>
+				</aside>
+				<div class="min-w-0 max-w-[46rem]">
+					<p class="font-serif text-[1.45rem] leading-[1.55] tracking-[-0.012em]">{chapter.intro}</p>
+					<div class="mt-10 space-y-12">
+						{chapter.sections.map((section) => (
+							<section id={section.id} class="scroll-mt-28">
+								<h2 class="font-serif text-3xl leading-tight tracking-[-0.035em] sm:text-4xl">{section.heading}</h2>
+								<div class="mt-5 space-y-5 text-[1.05rem] leading-[1.9] text-[var(--color-muted)] sm:text-lg">{section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
+								<p class="mt-5 flex flex-wrap gap-x-3 gap-y-2 text-xs leading-5 text-[var(--color-muted)]"><span>Sources:</span>{section.sources.map((id) => <a href={`#source-${id}`} class="underline underline-offset-4 hover:text-[var(--color-accent)]">[{sources.findIndex((source) => source.id === id) + 1}] {sources.find((source) => source.id === id)?.label.split(' · ')[0]}</a>)}</p>
+							</section>
+						))}
+					</div>
+					<aside class="mt-12 border-l-2 border-[var(--color-accent)] bg-[var(--color-surface)] px-5 py-6 sm:px-7"><p class="text-xs tracking-[0.12em] text-[var(--color-accent)]">WHAT TO CARRY FORWARD</p><p class="mt-4 font-serif text-2xl leading-snug">{chapter.takeaway}</p></aside>
+					<section id="sources" class="mt-12 scroll-mt-28 border-t border-[var(--color-line)] pt-8">
+						<h2 class="font-serif text-3xl tracking-[-0.035em]">Sources and further reading</h2>
+						<p class="mt-4 text-sm leading-7 text-[var(--color-muted)]">{chapter.evidenceNote}</p>
+						<ol class="mt-6 space-y-5 text-sm leading-6">{sources.map((source, number) => <li id={`source-${source.id}`} class="scroll-mt-28 border-t border-[var(--color-line)] pt-4"><a href={source.url} target="_blank" rel="noreferrer" class="text-[var(--color-accent)] underline underline-offset-4">[{number + 1}] {source.label} <span aria-hidden="true">↗</span></a>{'note' in source && <p class="mt-2 text-[var(--color-muted)]">{source.note}</p>}</li>)}</ol>
+						<p class="mt-6 text-xs leading-6 text-[var(--color-muted)]">An editorial synthesis by WorldTime. Historical surveys, object records, research explanations and adopted standards are identified by their publishers. The source-check date is not a claim of academic peer review.</p>
+					</section>
+				</div>
+			</div>
+		</article>
+
+		<section class="mx-auto mt-16 max-w-[1180px] border-t border-[var(--color-line)] pt-8">
+			<p class="text-xs tracking-[0.12em] text-[var(--color-accent)]">CONNECT THE HISTORY TO TODAY</p><div class="mt-5 flex flex-wrap gap-x-7 gap-y-3 text-sm">{chapter.connections.map((link) => <a href={link.href} class="underline underline-offset-4 hover:text-[var(--color-accent)]">{link.label} →</a>)}</div>
+			<nav class="mt-10 grid gap-px border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-2" aria-label="Chapter navigation">
+				<a href={previous ? `/history-of-time/${previous.slug}` : '/history-of-time'} class="bg-[var(--color-surface)] p-6 hover:text-[var(--color-accent)]"><p class="text-xs text-[var(--color-muted)]">{previous ? '← Previous chapter' : '← The full story'}</p><p class="mt-3 font-serif text-2xl">{previous?.shortTitle ?? 'History of time'}</p></a>
+				<a href={next ? `/history-of-time/${next.slug}` : '/history-of-time#chapters'} class="bg-[var(--color-surface)] p-6 hover:text-[var(--color-accent)]"><p class="text-xs text-[var(--color-muted)]">{next ? 'Next chapter →' : 'Return to the chapters →'}</p><p class="mt-3 font-serif text-2xl">{next?.shortTitle ?? 'Explore the whole history'}</p></a>
+			</nav>
+		</section>
+	</main>
+</BaseLayout>

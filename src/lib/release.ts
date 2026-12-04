@@ -1,5 +1,5 @@
 export const siteRelease = {
-	version: '0.2.1',
-	published: '2026-11-05',
-	label: '5 November 2026',
+	version: '0.3.0',
+	published: '2026-12-04',
+	label: '4 December 2026',
 } as const;

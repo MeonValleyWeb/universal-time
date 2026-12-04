@@ -210,13 +210,13 @@ export const timeGuides: TimeGuide[] = [
 			},
 			{
 				heading: 'The system is scheduled to change',
-				body: 'International metrology bodies have agreed to increase the allowed difference between UTC and Earth-rotation time by or before 2035, reducing or eliminating the need for frequent leap seconds. The exact implementation remains a standards matter rather than a normal time-zone change.',
+				body: 'CGPM Resolution 5 of 2026 sets continuous UTC to become effective on 20 May 2027, with a permitted UT1–UTC difference of up to 3,600 seconds. This replaces the earlier in-or-before-2035 target. As of this guide’s December 2026 review, implementation is still in the future. The one-hour tolerance is a limit between reference time scales, not an instruction to change local clocks by an hour.',
 			},
 		],
 		keyFacts: ['Leap seconds adjust UTC, not local zone rules', 'They respond to Earth-rotation variation', '23:59:60 is a valid leap-second label'],
 		sources: [
 			{ label: 'NIST Leap Second FAQs', url: 'https://www.nist.gov/pml/time-and-frequency-division/leap-seconds-faqs' },
-			{ label: 'BIPM Resolution on UTC', url: 'https://www.bipm.org/en/cgpm-2022/resolution-4' },
+			{ label: 'BIPM — Adopted 2026 resolution on continuous UTC', url: 'https://www.bipm.org/en/cgpm-2026/resolution-5' },
 		],
 	},
 	{

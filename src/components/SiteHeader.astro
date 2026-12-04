@@ -8,6 +8,7 @@ const links = [
 	{ href: '/meeting-planner', label: 'Meeting planner', active: currentPath === '/meeting-planner' },
 	{ href: '/astronomy', label: 'Sun & Moon', active: currentPath.startsWith('/astronomy') },
 	{ href: '/guides', label: 'Time guides', active: currentPath.startsWith('/guides') },
+	{ href: '/history-of-time', label: 'History', active: currentPath.startsWith('/history-of-time') },
 ];
 ---
 
@@ -38,7 +39,7 @@ const links = [
 			Plan a meeting
 		</a>
 
-		<details class="group relative sm:hidden">
+		<details class="group relative lg:hidden">
 			<summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-[var(--radius-button)] border border-[var(--color-border)] px-3 font-sans text-[10px] normal-case tracking-[0.13em] text-[var(--color-fg)] hover:border-[var(--color-muted)] [&::-webkit-details-marker]:hidden">
 				<span>Menu</span>
 				<svg viewBox="0 0 16 16" class="size-3 transition group-open:rotate-45" aria-hidden="true"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-linecap="round" /></svg>
